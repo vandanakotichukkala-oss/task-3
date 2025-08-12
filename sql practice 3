@@ -1,0 +1,42 @@
+Extract data from one or more tables
+
+select * from e_commerce.students
+
+SQL script with SELECT, WHERE, ORDER BY, LIMIT
+
+create table employeedata(s_no int,
+name nvarchar(25),
+emp_id int,
+age int,
+father_name nvarchar(25),
+salary int,
+ph_no nvarchar(15),
+email_id nvarchar(25)
+);
+
+insert into employeedata values(1,'vandana',1020546,25,'srinivasarao',24000,9491518266,'vandana@gmail.com');
+insert into employeedata values(2,'naresh',1020789,28,'ramesh',45000,83355718,'naresh@gmail.com');
+insert into employeedata values(3,'suresh',102056345,27,'ramesh',70000,91215766,'suresh@gmail.com');
+insert into employeedata values(4,'naga',10205678,26,'naresh',30000,86447791,'naga@gmail.com');
+insert into employeedata values(5,'ajay',10203458,29,'srinivasarao',70000,8885260061,'ajay@gmail.com');
+insert into employeedata(s_no,name,emp_id,salary,email_id) values(6,'priya',102045367,45000,'priya@gmail.com');
+
+select * from employeedata
+
+----using where clause 
+select * from employeedata where salary > 30000
+
+----using order by clause
+SELECT * FROM employeedata
+ORDER BY salary DESC;
+
+SELECT * FROM employeedata
+ORDER BY emp_id ASC, salary DESC;
+
+----using Limit (ssms)
+SELECT *
+FROM employeedata
+ORDER BY emp_id
+OFFSET 2 ROWS FETCH NEXT 3 ROWS ONLY;
+
+
